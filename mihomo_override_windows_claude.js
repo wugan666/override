@@ -191,6 +191,12 @@ function main(config) {
       "geosite:private",
       "+.msftconnecttest.com",
       "+.msftncsi.com",
+      "*.steamcontent.com",
+      "*.steamserver.net",
+      "*.steamstatic.com",
+      "*.steamusercontent.com",
+      "*.akamaihd.net",
+      "*.akamaized.net",
       "time.*.com",
       "time.*.gov",
       "pool.ntp.org"
@@ -334,6 +340,31 @@ function main(config) {
       ]
     },
     {
+      name: "Steam下载",
+      type: "select",
+      proxies: [
+        "DIRECT",
+        "Steam代理",
+        "稳定自动",
+        "香港节点",
+        "日本节点",
+        "新加坡节点",
+        "美国节点"
+      ]
+    },
+    {
+      name: "Steam代理",
+      type: "select",
+      proxies: [
+        "稳定自动",
+        "香港节点",
+        "日本节点",
+        "新加坡节点",
+        "美国节点",
+        "DIRECT"
+      ]
+    },
+    {
       name: "游戏联机",
       type: "select",
       proxies: [
@@ -430,19 +461,23 @@ function main(config) {
     "DOMAIN-SUFFIX,spoti.fi,Spotify",
     "GEOSITE,spotify,Spotify",
 
+    // Steam 下载 CDN：默认由 Steam下载 选择组使用 DIRECT，必要时可切换 Steam代理。
+    // 这些精确后缀规则必须放在 GEOSITE 规则之前，避免被 steam@cn 提前匹配。
+    "DOMAIN-SUFFIX,steamcontent.com,Steam下载",
+    "DOMAIN-SUFFIX,steamserver.net,Steam下载",
+    "DOMAIN-SUFFIX,steamstatic.com,Steam下载",
+    "DOMAIN-SUFFIX,steamusercontent.com,Steam下载",
+    "DOMAIN-SUFFIX,akamaihd.net,Steam下载",
+    "DOMAIN-SUFFIX,akamaized.net,Steam下载",
+
     "GEOSITE,steam@cn,DIRECT",
     "GEOSITE,category-games@cn,DIRECT",
-    "DOMAIN-SUFFIX,steamcontent.com,DIRECT",
-
-    "DOMAIN-SUFFIX,steamserver.net,游戏联机",
 
     "DOMAIN,store.steampowered.com,Steam商店社区",
     "DOMAIN,help.steampowered.com,Steam商店社区",
     "DOMAIN,checkout.steampowered.com,Steam商店社区",
     "DOMAIN-SUFFIX,steamcommunity.com,Steam商店社区",
-    "DOMAIN-SUFFIX,steamstatic.com,Steam商店社区",
     "DOMAIN-SUFFIX,steam-chat.com,Steam商店社区",
-    "DOMAIN-SUFFIX,steamusercontent.com,Steam商店社区",
     "GEOSITE,steam,Steam商店社区",
 
     "DOMAIN,emby.noteit.eu.org,Emby",
